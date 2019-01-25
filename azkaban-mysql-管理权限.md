@@ -1,4 +1,3 @@
-UserManager的实现类XmlUserManager，读取配置文件，把用户、组、角色信息保存在内存中
 要想实现自定义的用户管理，需要实现UserManager的接口
 ```java
 public User getUser(String username, String password)
@@ -39,6 +38,6 @@ public Role getRole(String roleName);
     return false;
   }
 ```
-
+UserManager的实现类XmlUserManager，在系统初始化时解析azkaban-users.xml文件，把user,group,role信息保存在内存中,每次getuser,getrole都是从内存中取。添加用户则必须重启web服务，才能更新
 
 
